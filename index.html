@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#002855" />
+  <title>Hostplus | Retirement Snapshot (Prototype)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- System fonts first; Google font optional -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#app">Skip to content</a>
+
+  <header class="topbar" role="banner">
+    <div class="topbar__inner">
+      <div class="brand" aria-label="Hostplus Prototype">
+        <div class="brand__mark" aria-hidden="true"></div>
+        <div class="brand__text">
+          <div class="brand__name">Hostplus</div>
+          <div class="brand__sub">Retirement Snapshot</div>
+        </div>
+      </div>
+      <button class="ghost-btn" id="resetBtn" type="button" aria-label="Restart Snapshot">Restart</button>
+    </div>
+  </header>
+
+  <main id="app" class="app" role="main">
+    <!-- Screen: Landing -->
+    <section class="screen screen--active" data-screen="landing" aria-labelledby="landingTitle">
+      <div class="container">
+        <div class="hero">
+          <h1 id="landingTitle">Get a retirement plan built for you in <span class="highlight">3 minutes</span>.</h1>
+          <p class="lead">
+            Answer a few quick questions and we’ll recommend the most relevant next steps — and skip the stuff you don’t need.
+          </p>
+
+          <div class="hero__cards">
+            <div class="card card--info">
+              <h2 class="card__title">What you’ll get</h2>
+              <ul class="list">
+                <li>Your top 3 priorities</li>
+                <li>A tailored pathway (bite-sized modules)</li>
+                <li>A “next 7 days” action plan</li>
+              </ul>
+            </div>
+            <div class="card card--note">
+              <h2 class="card__title">Before we start</h2>
+              <p class="muted">
+                This is general information only. It doesn’t consider your full personal circumstances.
+              </p>
+              <p class="muted">
+                Prototype only — content and flows are examples.
+              </p>
+            </div>
+          </div>
+
+          <button class="primary-btn" id="startBtn" type="button">
+            Take the Snapshot
+            <span class="btn-icon" aria-hidden="true">→</span>
+          </button>
+
+          <p class="microcopy">
+            Takes ~3 minutes • Mobile-friendly • You can stop anytime
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screen: Quiz -->
+    <section class="screen" data-screen="quiz" aria-labelledby="quizTitle">
+      <div class="container">
+        <div class="quizHeader">
+          <h1 id="quizTitle" class="h2">Your Retirement Snapshot</h1>
+          <div class="progress" aria-label="Progress">
+            <div class="progress__bar" id="progressBar" style="width: 0%"></div>
+          </div>
+          <div class="progress__meta">
+            <span id="progressText" class="muted">Question 1 of 8</span>
+            <span class="pill" id="timePill" aria-label="Estimated time remaining">~3 min</span>
+          </div>
+        </div>
+
+        <form id="quizForm" class="quiz" novalidate>
+          <!-- Questions injected by JS -->
+        </form>
+
+        <div class="navRow">
+          <button class="ghost-btn" id="backBtn" type="button">Back</button>
+          <button class="primary-btn" id="nextBtn" type="button">
+            Next
+            <span class="btn-icon" aria-hidden="true">→</span>
+          </button>
+        </div>
+
+        <p class="microcopy">
+          Tip: there are no “right” answers — we’re just aiming for relevance.
+        </p>
+      </div>
+    </section>
+
+    <!-- Screen: Results -->
+    <section class="screen" data-screen="results" aria-labelledby="resultsTitle">
+      <div class="container">
+        <div class="resultsHeader">
+          <h1 id="resultsTitle" class="h2">Your personalised next steps</h1>
+          <p class="lead">Based on what you told us, here’s a simple pathway to get you moving.</p>
+        </div>
+
+        <div class="grid">
+          <section class="card card--primary" aria-label="Top priorities">
+            <h2 class="card__title">Your top 3 priorities</h2>
+            <ol class="ol" id="priorityList"></ol>
+          </section>
+
+          <section class="card" aria-label="Recommended pathway">
+            <h2 class="card__title">Recommended pathway</h2>
+            <p class="muted">Bite-sized modules (5–7 mins each).</p>
+            <div class="modules" id="moduleList"></div>
+          </section>
+
+          <section class="card" aria-label="Next 7 days plan">
+            <h2 class="card__title">Next 7 days</h2>
+            <div class="plan" id="sevenDayPlan"></div>
+          </section>
+
+          <section class="card card--note" aria-label="Reminder options">
+            <h2 class="card__title">Want a reminder?</h2>
+            <p class="muted">A small nudge at the right time can make a big difference.</p>
+
+            <div class="reminders">
+              <label class="field">
+                <span class="field__label">When should we remind you?</span>
+                <select id="reminderWhen" class="select">
+                  <option value="tomorrow">Tomorrow</option>
+                  <option value="3days">In 3 days</option>
+                  <option value="7days">In 7 days</option>
+                  <option value="none">No thanks</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span class="field__label">How?</span>
+                <select id="reminderHow" class="select">
+                  <option value="email">Email</option>
+                  <option value="sms">SMS</option>
+                  <option value="push">App notification</option>
+                </select>
+              </label>
+
+              <button class="primary-btn" id="saveReminderBtn" type="button">
+                Save reminder
+                <span class="btn-icon" aria-hidden="true">✓</span>
+              </button>
+
+              <p class="microcopy" id="reminderSaved" role="status" aria-live="polite"></p>
+            </div>
+          </section>
+        </div>
+
+        <div class="ctaRow">
+          <button class="primary-btn" id="continueBtn" type="button">
+            Continue with my pathway
+            <span class="btn-icon" aria-hidden="true">→</span>
+          </button>
+          <button class="ghost-btn" id="downloadBtn" type="button">
+            Download my plan (PDF mock)
+          </button>
+        </div>
+
+        <div class="card card--disclaimer">
+          <p class="muted">
+            This Snapshot is a guide only and doesn’t consider your full personal circumstances. If you need personal advice, consider speaking with a licensed adviser.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screen: Handoff -->
+    <section class="screen" data-screen="handoff" aria-labelledby="handoffTitle">
+      <div class="container">
+        <div class="hero">
+          <h1 id="handoffTitle" class="h2">Nice. Here’s where your pathway would continue.</h1>
+          <p class="lead">
+            In a real build, this screen would launch the tailored modules and track your progress.
+          </p>
+
+          <div class="card">
+            <h2 class="card__title">What happens next (example)</h2>
+            <ul class="list">
+              <li>Module 1 opens immediately (5–7 mins)</li>
+              <li>Progress is saved so you can come back later</li>
+              <li>Smart prompts appear at key moments (55, 60, 65, etc.)</li>
+            </ul>
+          </div>
+
+          <div class="ctaRow">
+            <button class="primary-btn" id="restartBtn" type="button">
+              Start again
+              <span class="btn-icon" aria-hidden="true">↺</span>
+            </button>
+            <a class="ghost-btn linklike" href="#" id="shareBtn">Share this prototype</a>
+          </div>
+
+          <p class="microcopy">
+            Prototype note: “Share” just copies a link placeholder to clipboard.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <div class="container footer__inner">
+      <span class="muted">Hostplus themed prototype • Mobile-first • No tracking • Local-only</span>
+      <span class="muted">v0.1</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
